@@ -48,6 +48,7 @@
                 <div class="profile-header">
                   <p class="trainer-subtitle">Professional Yoga Instructor</p>
                   <h1 class="trainer-name">{{ $trainer['name'] }}</h1>
+                  <p>Explore this instructor’s experience, qualifications, and training packages to see if they’re a good fit for your yoga practice.</p>
                 </div>
                 
                 <div class="profile-stats">

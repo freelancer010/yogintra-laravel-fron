@@ -26,12 +26,19 @@
 </section>
 
 <!-- Section: Team -->
-<section class="bg-lighter">
+<section class="bg-lighter" aria-labelledby="trainer-directory-title">
   <div class="container pt-1">
+    <div class="row">
+      <div class="col-md-8 col-md-offset-2 text-center mb-20">
+        <h2 id="trainer-directory-title">Find a Yoga Trainer</h2>
+        <p>Search by name or location, then open a trainer’s profile to see their experience, qualifications, and training packages.</p>
+      </div>
+    </div>
     <div class="row">
       <div class="col-md-6 col-md-offset-3">
         <div class="form-group">
-          <input onkeyup="get_data(this.value)" placeholder="{{ strtoupper('Search Your Trainer By Name or Location ...') }}" type="text" class="form-control" id="name" name="name" required>
+          <label for="name" class="sr-only">Search trainers by name or location</label>
+          <input onkeyup="get_data(this.value)" placeholder="Search by name or location" type="text" class="form-control" id="name" name="name" required>
         </div>
       </div>
     </div>
@@ -48,9 +55,9 @@
           </div>
           <div class="team-details">
             <div class="p-10" style="background-color: #01AEB7;">
-              <h2 class="team-title h4 text-uppercase mt-0 mb-0">
+              <h3 class="team-title h4 text-uppercase mt-0 mb-0">
                 <span style="color: white;">{{ $trainer['name'] }}</span>
-              </h2>
+              </h3>
               <p class="team-subtitle mt-0 mb-0"><i class="fa fa-map-marker"></i> {{ $trainer['city'] }}, {{ $trainer['state'] }}</p>
             </div>
             <div class="p-20 bg-white d-none">
