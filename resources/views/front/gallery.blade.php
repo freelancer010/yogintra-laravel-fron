@@ -130,11 +130,16 @@
 </section>
 
 <!-- Gallery Grid -->
-<section>
+<section aria-labelledby="gallery-media-title">
     <div class="container">
         <div class="section-content">
             <div class="row">
                 <div class="col-md-12">
+
+                    <div class="text-center mb-30">
+                        <h2 id="gallery-media-title">Explore YogIntra Photos and Videos</h2>
+                        <p>Browse photos and videos from YogIntra classes and events. Use the category filters to find what you’re looking for.</p>
+                    </div>
 
                     <!-- Portfolio Filter -->
                     <div class="portfolio-filter text-center mb-30">
@@ -172,7 +177,6 @@
                                             </div>
                                         </div>
                                         <a class="hover-link" data-lightbox="image" href="{{ asset($gallery->gallery_image) }}">View more</a>
-                                        <h2 class="h5 mt-10 text-center">{{ $gallery->g_cat_name }}</h2>
                                     @else
                                         @php
                                             $videoId = explode('?v=', $gallery->gallery_video)[1] ?? '';
@@ -190,7 +194,9 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <h2 class="h5 mt-10 text-center">{{ $gallery->g_cat_name }}</h2>
+                                    @endif
+                                    @if (filled($gallery->g_cat_name))
+                                        <h3 class="h5 mt-10 text-center">{{ $gallery->g_cat_name }}</h3>
                                     @endif
                                 </div>
                             </div>
