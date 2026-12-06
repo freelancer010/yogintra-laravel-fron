@@ -354,6 +354,21 @@
             font-size: 14px;
         }
     }
+    .enquiry-section{padding:55px 0 65px;background:linear-gradient(135deg,#eff7f6,#f9fbfb)}
+    .enquiry-heading{max-width:650px;margin:0 auto 30px;text-align:center}
+    .enquiry-heading span{color:#0b7478;font-size:12px;font-weight:800;letter-spacing:.16em}
+    .enquiry-heading h2{margin:12px 0;color:#143f48;font-size:36px;font-weight:700;line-height:1.25;text-transform:none}
+    .enquiry-heading p{margin:0;color:#557078;font-size:17px;line-height:1.7}
+    .enquiry-section .embedded-form{max-width:650px;padding:40px 44px;border:1px solid #d8e8e5;border-radius:20px;box-shadow:0 18px 48px rgba(17,64,70,.09)}
+    .enquiry-section .embedded-form label{color:#294f56;font-size:13px;font-weight:800}
+    .enquiry-section .embedded-form .form-control{height:50px;padding:10px 15px;border:1px solid #cbdedb;border-radius:9px;background:#fbfdfd;color:#173f47;font-size:15px}
+    .enquiry-section .embedded-form textarea.form-control{height:auto;min-height:125px}
+    .enquiry-section .embedded-form .form-control:focus{border-color:#16848a;box-shadow:0 0 0 3px rgba(22,132,138,.12)}
+    .enquiry-section .embedded-form .btn{height:48px;min-width:118px;border-radius:8px;font-weight:800}
+    .enquiry-section .embedded-form .btn-primary{background:#0b777b!important;border-color:#0b777b!important;color:#fff}
+    .enquiry-section .embedded-form .btn-primary:hover,.enquiry-section .embedded-form .btn-primary:focus{background:#075c60!important;border-color:#075c60!important}
+    .enquiry-section .embedded-form .btn-light{background:#e8efee!important;border:1px solid #cadbd8!important;color:#244c53!important}
+    @media(max-width:767px){.enquiry-section{padding:40px 0 45px}.enquiry-heading{padding:0 12px;margin-bottom:24px}.enquiry-heading h2{font-size:29px}.enquiry-heading p{font-size:15px}.enquiry-section .embedded-form{width:100%;margin:0;padding:28px 20px;border-radius:17px}.enquiry-section .embedded-form .form-control{font-size:16px}}
 </style>
 
 <!-- Section: inner-header -->
@@ -374,12 +389,12 @@
 </section>
 
 <!-- Section: Contact Form -->
-<section class="py-5">
+<section class="enquiry-section">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8 col-md-10 col-sm-12">
         <div class="">
-            <h4 class="form-heading" style="color: #6c1c45; font-size: 28px; font-weight: 700; margin-bottom: 20px;">Enquire Now</h4>
+            <div class="enquiry-heading"><span>WE ARE HERE TO HELP</span><h2>Find the right yoga for you</h2><p>Tell us a little about your needs and our team will help you explore the right classes and services.</p></div>
             @php
                 // Ensure source is set properly for embedded form
                 $formSource = $source ?? request('source', 'Embedded Form');

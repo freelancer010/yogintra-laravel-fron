@@ -150,7 +150,7 @@
     .contact-breadcrumb{display:flex;gap:10px;margin:25px 0 0;padding:0;list-style:none;color:rgba(255,255,255,.74);font-size:13px}
     .contact-breadcrumb li+li::before{margin-right:10px;content:'/'}
     .contact-breadcrumb a{color:#fff;font-weight:700}
-    .contact-methods{position:relative;padding:82px 0 92px;background:#fff}
+    .contact-methods{position:relative;padding:48px 0 52px;background:#fff}
     .contact-methods::before{position:absolute;top:-110px;left:-110px;width:280px;height:280px;border-radius:50%;background:rgba(13,119,121,.055);content:'';pointer-events:none}
     .contact-section-heading{max-width:720px;margin:0 auto 42px}
     .contact-section-heading h2,.contact-form-card>h2,.contact-next-card>h2{margin:0 0 13px;color:var(--contact-dark);font-size:36px;font-weight:700;line-height:1.25;text-transform:none}
@@ -165,7 +165,7 @@
     .contact-method-content small{margin-top:8px;color:#70858a;font-size:12px;line-height:1.5}
     .contact-method-arrow{margin-top:18px;color:#83aaa5;transition:transform .2s ease}
     .contact-method-card:hover .contact-method-arrow{transform:translateX(4px)}
-    .contact-conversation{padding:92px 0 105px;background:linear-gradient(135deg,#eff7f6 0%,#f9fbfb 48%,#e8f3f1 100%)}
+    .contact-conversation{padding:52px 0 60px;background:linear-gradient(135deg,#eff7f6 0%,#f9fbfb 48%,#e8f3f1 100%)}
     .contact-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);gap:34px;align-items:stretch}
     .contact-form-card,.contact-next-card,.contact-map-card{border:1px solid rgba(19,109,114,.13);border-radius:22px;background:#fff;box-shadow:0 18px 48px rgba(17,64,70,.09)}
     .contact-form-card{padding:45px 48px}
@@ -217,11 +217,11 @@
         .contact-page .contact-hero{width:100%;height:auto;min-height:0;aspect-ratio:3/2;background-position:42% center}.contact-page .contact-hero-inner{position:absolute;inset:0;padding:0 22px}
         .contact-hero h1{font-size:38px;line-height:1.12}.contact-hero-copy{font-size:16px;line-height:1.65}
         .contact-page h1,.contact-page h2,.contact-page h3,.contact-page p,.contact-method-content strong{max-width:100%;white-space:normal!important;overflow-wrap:anywhere;text-wrap:wrap!important}
-        .contact-methods{padding:62px 0 68px}.contact-methods .container,.contact-conversation .container{padding-right:18px!important;padding-left:18px!important}
+        .contact-methods{padding:36px 0 40px}.contact-methods .container,.contact-conversation .container{padding-right:18px!important;padding-left:18px!important}
         .contact-section-heading{margin-bottom:30px}.contact-section-heading h2,.contact-form-card>h2{font-size:29px}.contact-section-heading>p,.contact-form-intro{font-size:15px}
         .contact-method-grid{width:100%;max-width:100%;gap:14px}.contact-method-card{grid-template-columns:49px minmax(0,1fr) 16px;width:100%;max-width:100%;gap:14px;padding:22px 17px;border-radius:14px;box-sizing:border-box}
         .contact-method-icon{width:49px;height:49px;border-radius:13px;font-size:20px}.contact-method-content strong{font-size:14px}.contact-method-content small{font-size:11px}
-        .contact-conversation{padding:68px 0 76px}.contact-layout{gap:20px}.contact-form-card{padding:30px 20px;border-radius:17px}
+        .contact-conversation{padding:40px 0 44px}.contact-layout{gap:20px}.contact-form-card{padding:30px 20px;border-radius:17px}
         .contact-form-card .form-control{font-size:16px}.contact-form-card .form-buttons,.contact-form-card .d-flex{flex-wrap:wrap}.contact-form-card .btn{min-width:108px}
         .contact-support-column{grid-template-columns:1fr;gap:20px}.contact-next-card{padding:30px 22px;border-radius:17px}.contact-next-card>h2{font-size:27px}
         .contact-map-card{border-radius:17px}.contact-map-heading{padding:22px 20px 18px}.contact-map{height:230px}
