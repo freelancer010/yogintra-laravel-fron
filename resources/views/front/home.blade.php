@@ -504,7 +504,9 @@
         </div>
     </section>
 
-    @php($homeStart = \App\Support\HomeStartContent::fromSetting($app_setting))
+    @php
+        $homeStart = \App\Support\HomeStartContent::fromSetting($app_setting);
+    @endphp
     <section class="home-content-summary" aria-labelledby="home-start-heading">
         <div class="container pt-70 pb-70">
             <div class="section-title text-center summary-heading">
@@ -598,7 +600,9 @@
         </div>
     </section>
 
-    @php($guidance = \App\Support\HomeGuidanceContent::fromSetting($app_setting))
+    @php
+        $guidance = \App\Support\HomeGuidanceContent::fromSetting($app_setting);
+    @endphp
     <section class="yogintra-guidance-section">
         <div class="container pt-70 pb-70 text-center">
             <div class="yogintra-guidance-panel">
