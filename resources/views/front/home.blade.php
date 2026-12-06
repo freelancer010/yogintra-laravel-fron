@@ -504,12 +504,13 @@
         </div>
     </section>
 
+    @php($homeStart = \App\Support\HomeStartContent::fromSetting($app_setting))
     <section class="home-content-summary" aria-labelledby="home-start-heading">
         <div class="container pt-70 pb-70">
             <div class="section-title text-center summary-heading">
-                <span class="summary-eyebrow">Start with confidence</span>
-                <h2 id="home-start-heading" class="mt-0 line-height-1">A clear way to begin</h2>
-                <p class="summary-intro">YogIntra helps you choose a class that suits your schedule, experience and goals. Start gently, ask questions and build a routine that feels sustainable.</p>
+                <span class="summary-eyebrow">{{ $homeStart['eyebrow'] }}</span>
+                <h2 id="home-start-heading" class="mt-0 line-height-1">{{ $homeStart['heading'] }}</h2>
+                <p class="summary-intro">{{ $homeStart['intro'] }}</p>
             </div>
             <div class="row summary-grid">
                 <div class="col-md-4">
@@ -518,9 +519,9 @@
                             <span class="summary-icon" aria-hidden="true"><i class="fa fa-compass"></i></span>
                             <span class="summary-step">01</span>
                         </div>
-                        <h3>Guidance you can trust</h3>
-                        <p>Our instructors support safe, steady progress. They can explain movement, offer simpler options and help you practise with confidence.</p>
-                        <a href="{{ url('trainers') }}" class="summary-link">Meet our instructors <span aria-hidden="true">&rarr;</span></a>
+                        <h3>{{ $homeStart['guidance_title'] }}</h3>
+                        <p>{{ $homeStart['guidance_text'] }}</p>
+                        <a href="{{ $homeStart['guidance_link'] }}" class="summary-link">{{ $homeStart['guidance_link_text'] }} <span aria-hidden="true">&rarr;</span></a>
                     </article>
                 </div>
                 <div class="col-md-4">
@@ -529,12 +530,11 @@
                             <span class="summary-icon" aria-hidden="true"><i class="fa fa-calendar-check-o"></i></span>
                             <span class="summary-step">02</span>
                         </div>
-                        <h3>Classes for real life</h3>
+                        <h3>{{ $homeStart['classes_title'] }}</h3>
                         <ul>
-                            <li>Beginner-friendly group sessions</li>
-                            <li>Private classes at home or online</li>
-                            <li>Breathwork, meditation and wellness support</li>
-                            <li>Workshops and teacher-training programmes</li>
+                            @foreach(preg_split('/\r\n|\r|\n/', $homeStart['classes_bullets']) as $bullet)
+                                @if(trim($bullet) !== '')<li>{{ trim($bullet) }}</li>@endif
+                            @endforeach
                         </ul>
                     </article>
                 </div>
@@ -544,9 +544,9 @@
                             <span class="summary-icon" aria-hidden="true"><i class="fa fa-map-marker"></i></span>
                             <span class="summary-step">03</span>
                         </div>
-                        <h3>Find a suitable option</h3>
-                        <p>Explore classes, centres and wellness services in your area. If you are unsure where to start, our team can help you choose the right format.</p>
-                        <a href="{{ route('yoga.center') }}" class="summary-link" title="Explore YogIntra yoga centres and services">Explore centres and services <span aria-hidden="true">&rarr;</span></a>
+                        <h3>{{ $homeStart['options_title'] }}</h3>
+                        <p>{{ $homeStart['options_text'] }}</p>
+                        <a href="{{ $homeStart['options_link'] }}" class="summary-link">{{ $homeStart['options_link_text'] }} <span aria-hidden="true">&rarr;</span></a>
                     </article>
                 </div>
             </div>

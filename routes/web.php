@@ -194,6 +194,8 @@ Route::middleware(['admin.ip', 'auth', 'admin'])->prefix('admin')->name('admin.'
         Route::get('/section-1', [FrontSettingController::class, 'section1'])->name('section1');
         Route::get('/section-2', [FrontSettingController::class, 'section2'])->name('section2');
         Route::get('/section-3', [FrontSettingController::class, 'section3'])->name('section3');
+        Route::get('/start-section', [FrontSettingController::class, 'startSection'])->name('start-section');
+        Route::put('/start-section', [FrontSettingController::class, 'updateStartSection'])->name('start-section.update');
         Route::put('/section-3', [FrontSettingController::class, 'updateSection3'])->name('section3.update');
         
         Route::post('/section-2/image/update', [FrontSettingController::class, 'updateServiceImage'])->name('section2.image.update');

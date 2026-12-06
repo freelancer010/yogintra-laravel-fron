@@ -20,6 +20,28 @@ use App\Services\OptimizedImageUpload;
 
 class FrontSettingController extends Controller
 {
+    public function startSection()
+    {
+        return view('admin.front_setting.start_section', ['setting' => Setting::firstOrFail()]);
+    }
+
+    public function updateStartSection(Request $request)
+    {
+        $data = $request->validate([
+            'eyebrow' => 'required|string|max:120', 'heading' => 'required|string|max:255',
+            'intro' => 'required|string|max:1000', 'guidance_title' => 'required|string|max:255',
+            'guidance_text' => 'required|string|max:1000', 'guidance_link_text' => 'required|string|max:120',
+            'guidance_link' => ['required', 'string', 'max:2048', 'regex:~^(https?://|/(?!/))~i'],
+            'classes_title' => 'required|string|max:255', 'classes_bullets' => 'required|string|max:2000',
+            'options_title' => 'required|string|max:255', 'options_text' => 'required|string|max:1000',
+            'options_link_text' => 'required|string|max:120',
+            'options_link' => ['required', 'string', 'max:2048', 'regex:~^(https?://|/(?!/))~i'],
+        ]);
+        $setting = Setting::firstOrFail();
+        $setting->home_start_content = json_encode($data, JSON_UNESCAPED_UNICODE);
+        $setting->save();
+        return back()->with('message', 'Start section updated successfully.');
+    }
 
     public function slider()
     {

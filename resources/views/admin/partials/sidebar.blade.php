@@ -69,6 +69,7 @@
                 ['name' => 'Section 1', 'route' => 'admin.front.section1'],
                 ['name' => 'Section 2', 'route' => 'admin.front.section2'],
                 ['name' => 'Section 3', 'route' => 'admin.front.section3'],
+                ['name' => 'Start Section', 'route' => 'admin.front.start-section'],
                 ['name' => 'Review Section', 'route' => 'admin.front.testimonial']
               ]
             ],
