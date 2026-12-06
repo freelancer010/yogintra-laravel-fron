@@ -701,112 +701,33 @@
     <!-- Form moved to chat icon popup -->
 
     <!-- FAQ Section -->
+    @php
+        $homeFaq = \App\Support\HomeFaqContent::fromSetting($app_setting);
+    @endphp
     <section class="faq-section bg-lighter">
         <div class="container">
             <div class="section-title text-center">
-                <div class="row">
-                    <div class="col-md-8 col-md-offset-2">
-                        <h2 class="h2 mt-0 line-height-1">Frequently Asked <span class="text-theme-colored2">Questions</span></h2>
-                        <p class="text-black">Find answers to common questions about YogIntra services and programs</p>
-                    </div>
-                </div>
+                <div class="row"><div class="col-md-8 col-md-offset-2">
+                    <h2 class="h2 mt-0 line-height-1">{{ $homeFaq['heading'] }} <span class="text-theme-colored2">{{ $homeFaq['highlight'] }}</span></h2>
+                    <p class="text-black">{{ $homeFaq['intro'] }}</p>
+                </div></div>
             </div>
-
-            <div class="row mt-50">
-                <div class="col-md-8 col-md-offset-2">
-                    <div class="accordion" id="faqAccordion">
-                        <!-- FAQ Item 1 -->
+            <div class="row mt-50"><div class="col-md-8 col-md-offset-2">
+                <div class="accordion" id="faqAccordion">
+                    @foreach($homeFaq['items'] as $item)
                         <div class="accordion-item mb-15 border-1px">
-                            <h3 class="h2 accordion-header" id="headingOne">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                    <strong>What is YogIntra?</strong>
+                            <h3 class="accordion-header" id="faqHeading{{ $loop->index }}">
+                                <button class="accordion-button {{ $loop->first ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ $loop->index }}" aria-expanded="{{ $loop->first ? 'true' : 'false' }}" aria-controls="faqCollapse{{ $loop->index }}">
+                                    <strong>{{ $item['question'] }}</strong>
                                 </button>
                             </h3>
-                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    YogIntra offers guided classes, wellness programmes and community events. Each option supports movement, rest and everyday wellbeing.
-                                </div>
+                            <div id="faqCollapse{{ $loop->index }}" class="accordion-collapse collapse {{ $loop->first ? 'show' : '' }}" aria-labelledby="faqHeading{{ $loop->index }}" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body" style="white-space: pre-line">{{ $item['answer'] }}</div>
                             </div>
                         </div>
-
-                        <!-- FAQ Item 2 -->
-                        <div class="accordion-item mb-15 border-1px">
-                            <h3 class="accordion-header" id="headingTwo">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                    <strong>What services does YogIntra provide?</strong>
-                                </button>
-                            </h3>
-                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    <p>Choose from:</p>
-                                    <ul class="list-unstyled">
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Group classes (beginner to advanced)</li>
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Online and at-home classes</li>
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Private one-on-one sessions</li>
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Meditation and breathwork classes</li>
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Corporate wellness programs</li>
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Workshops on mindfulness and holistic living</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 3 -->
-                        <div class="accordion-item mb-15 border-1px">
-                            <h3 class="accordion-header" id="headingThree">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                                    <strong>Do YogIntra offer trial classes?</strong>
-                                </button>
-                            </h3>
-                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Many locations offer trial or introductory packages. Check current options before you book.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 4 -->
-                        <div class="accordion-item mb-15 border-1px">
-                            <h3 class="accordion-header" id="headingFour">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                                    <strong>Does YogIntra trainers offer personalized programs?</strong>
-                                </button>
-                            </h3>
-                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    <p>Yes. Instructors can tailor a plan for:</p>
-                                    <ul class="list-unstyled">
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Flexibility and strength goals</li>
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Stress reduction</li>
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Injury recovery (non-medical guidance)</li>
-                                        <li><i class="fa fa-check text-theme-colored2 mr-10"></i>Lifestyle and mindfulness routines</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- FAQ Item 5 -->
-                        <div class="accordion-item mb-15 border-1px">
-                            <h3 class="accordion-header" id="headingFive">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
-                                    <strong>How can I contact YogIntra?</strong>
-                                </button>
-                            </h3>
-                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    <p>You can contact our team by:</p>
-                                    <ul class="list-unstyled">
-                                        <li><i class="fa fa-envelope text-theme-colored2 mr-10"></i>Website contact form</li>
-                                        <li><i class="fa fa-envelope text-theme-colored2 mr-10"></i>Email</li>
-                                        <li><i class="fa fa-phone text-theme-colored2 mr-10"></i>Phone</li>
-                                        <li><i class="fa fa-share-alt text-theme-colored2 mr-10"></i>Social media channels</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
-            </div>
+            </div></div>
         </div>
     </section>
     <!-- FAQ Section End -->

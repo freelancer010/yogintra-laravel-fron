@@ -20,6 +20,28 @@ use App\Services\OptimizedImageUpload;
 
 class FrontSettingController extends Controller
 {
+    public function faqSection()
+    {
+        return view('admin.front_setting.faq_section', ['setting' => Setting::firstOrFail()]);
+    }
+
+    public function updateFaqSection(Request $request)
+    {
+        $data = $request->validate([
+            'heading' => 'required|string|max:255',
+            'highlight' => 'required|string|max:255',
+            'intro' => 'required|string|max:1000',
+            'items' => 'required|array|min:1|max:30',
+            'items.*.question' => 'required|string|max:500',
+            'items.*.answer' => 'required|string|max:5000',
+        ]);
+        $data['items'] = array_values($data['items']);
+        $setting = Setting::firstOrFail();
+        $setting->home_faq_content = json_encode($data, JSON_UNESCAPED_UNICODE);
+        $setting->save();
+        return back()->with('message', 'FAQ section updated successfully.');
+    }
+
     public function guidanceSection()
     {
         return view('admin.front_setting.guidance_section', ['setting' => Setting::firstOrFail()]);
