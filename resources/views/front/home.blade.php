@@ -598,32 +598,28 @@
         </div>
     </section>
 
+    @php($guidance = \App\Support\HomeGuidanceContent::fromSetting($app_setting))
     <section class="yogintra-guidance-section">
         <div class="container pt-70 pb-70 text-center">
             <div class="yogintra-guidance-panel">
             <div class="section-title">
                 <div class="row">
                     <div class="col-md-8 col-md-offset-2">
-                        <span class="yogintra-guidance-kicker">Thoughtful, personal support</span>
-                        <h2 class="h2 mt-0 line-height-1">Guidance for Your <span class="text-theme-colored2">Practice</span></h2>
-                        <p class="yogintra-guidance-copy">A knowledgeable instructor can help you understand core techniques, develop appropriate movement patterns, and build a practice suited to your current experience.</p>
+                        <span class="yogintra-guidance-kicker">{{ $guidance['eyebrow'] }}</span>
+                        <h2 class="h2 mt-0 line-height-1">{{ $guidance['heading'] }} <span class="text-theme-colored2">{{ $guidance['highlight'] }}</span></h2>
+                        <p class="yogintra-guidance-copy">{{ $guidance['intro'] }}</p>
                     </div>
                 </div>
             </div>
-            <p class="yogintra-guidance-focus">Our instructors can help you focus on:</p>
+            <p class="yogintra-guidance-focus">{{ $guidance['focus'] }}</p>
             <ul class="yogintra-guidance-list">
-                <li>Foundations and mindful movement</li>
-                <li>Posture and alignment</li>
-                <li>Breathing practices</li>
-                <li>Flexibility and mobility</li>
-                <li>Strength-building movements</li>
-                <li>Relaxation techniques</li>
-                <li>Wellness and mindfulness</li>
-                <li>Building consistent habits</li>
+                @foreach(preg_split('/\r\n|\r|\n/', $guidance['bullets']) as $bullet)
+                    @if(trim($bullet) !== '')<li>{{ trim($bullet) }}</li>@endif
+                @endforeach
             </ul>
-            <p class="yogintra-guidance-footer">Whether you are getting started or continuing an established practice, the right guidance can make each session more structured, purposeful, and personal.</p>
-            <p class="yogintra-guidance-note"><time datetime="2026-09-20">Last reviewed: September 20, 2026</time> · Wellness information is for general education only and is not a substitute for medical advice. Please consult a qualified healthcare professional before starting a new exercise practice, especially if you have an injury, health condition, or are pregnant.</p>
-            <p class="yogintra-guidance-policy"><a class="btn btn-theme-colored btn-flat" href="{{ url('editorial-policy') }}">Read Editorial Policy</a></p>
+            <p class="yogintra-guidance-footer">{{ $guidance['footer'] }}</p>
+            <p class="yogintra-guidance-note"><time datetime="{{ $guidance['reviewed_date'] }}">Last reviewed: {{ \Carbon\Carbon::parse($guidance['reviewed_date'])->format('F j, Y') }}</time> · {{ $guidance['note'] }}</p>
+            <p class="yogintra-guidance-policy"><a class="btn btn-theme-colored btn-flat" href="{{ $guidance['link'] }}">{{ $guidance['link_text'] }}</a></p>
             </div>
         </div>
     </section>

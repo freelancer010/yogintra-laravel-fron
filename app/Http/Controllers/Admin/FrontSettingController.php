@@ -20,6 +20,32 @@ use App\Services\OptimizedImageUpload;
 
 class FrontSettingController extends Controller
 {
+    public function guidanceSection()
+    {
+        return view('admin.front_setting.guidance_section', ['setting' => Setting::firstOrFail()]);
+    }
+
+    public function updateGuidanceSection(Request $request)
+    {
+        $data = $request->validate([
+            'eyebrow' => 'required|string|max:120',
+            'heading' => 'required|string|max:255',
+            'highlight' => 'required|string|max:255',
+            'intro' => 'required|string|max:1000',
+            'focus' => 'required|string|max:255',
+            'bullets' => 'required|string|max:2000',
+            'footer' => 'required|string|max:1000',
+            'reviewed_date' => 'required|date_format:Y-m-d',
+            'note' => 'required|string|max:2000',
+            'link_text' => 'required|string|max:120',
+            'link' => ['required', 'string', 'max:2048', 'regex:~^(https?://|/(?!/))~i'],
+        ]);
+        $setting = Setting::firstOrFail();
+        $setting->home_guidance_content = json_encode($data, JSON_UNESCAPED_UNICODE);
+        $setting->save();
+        return back()->with('message', 'Guidance section updated successfully.');
+    }
+
     public function startSection()
     {
         return view('admin.front_setting.start_section', ['setting' => Setting::firstOrFail()]);
