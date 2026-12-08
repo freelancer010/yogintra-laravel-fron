@@ -40,7 +40,7 @@
             </div>
             <div class="col-sm-6 col-md-2">
                 <div class="widget dark mb-0">
-                    <div class="widget-title line-bottom footer-heading">Our Service</div>
+                    <div class="widget-title line-bottom footer-heading">Our Services</div>
                     <ul class="list-border">
                         <li><a href="{{ url('home-visit-yoga') }}">Home Visit Yoga</a></li>
                         <li><a href="{{ url('private-online-yoga') }}">Private Online Yoga</a></li>
