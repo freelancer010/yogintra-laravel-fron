@@ -68,6 +68,7 @@
         .hero-video-copy{position:relative;z-index:1;display:flex;align-items:center;min-height:100vh}
         #home.hero-video-home .hero-video-copy h1{margin:.67em 0;font-family:Quicksand,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:46px!important;font-weight:900;line-height:1.1}
         .hero-video-copy p{margin-bottom:10px;text-wrap:balance}
+        #home.hero-video-home .hero-video-copy h1,#home.hero-video-home .hero-video-copy p{color:#fff!important}
         .hero-video-copy .btn{display:inline-block;padding:12px 24px;border:1px solid #1a73e8;border-radius:4px;background:#1a73e8;color:#fff;font-weight:600;line-height:1.42857143;text-decoration:none;text-transform:uppercase;letter-spacing:.5px}
         .hero-video-play{position:absolute;right:20px;bottom:20px;z-index:4;width:42px;height:42px;padding:0;border:1px solid #ffffffcc;border-radius:50%;background:#123e46e8;color:#fff;box-shadow:0 4px 12px #00000040;cursor:pointer}
         .hero-video-play:before{position:absolute;top:50%;left:52%;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid #fff;content:"";transform:translate(-50%,-50%)}
