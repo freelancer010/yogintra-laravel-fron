@@ -23,7 +23,7 @@
                         <li><a href="{{ url('/teacher-training-course') }}">TTC</a></li>   
                         <li><a href="{{ url('/retreat') }}">Retreat</a></li>
                         <li><a href="{{ url('/workshop') }}">Workshop</a></li>
-                        <li><a href="{{ url('become-yoga-trainer') }}">Hire</a></li>
+                        <li><a href="{{ url('become-yoga-trainer') }}">Yoga Jobs</a></li>
                     </ul>
                 </div>
             </div>

@@ -66,7 +66,7 @@
         .hero-background-video.is-playing{opacity:1}
         .hero-video-wrap:after{position:absolute;inset:0;content:"";background:#00000061}
         .hero-video-copy{position:relative;z-index:1;display:flex;align-items:center;min-height:100vh}
-        .hero-video-copy h1{margin:.67em 0;font-family:Quicksand,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:900;line-height:1}
+        #home.hero-video-home .hero-video-copy h1{margin:.67em 0;font-family:Quicksand,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:46px!important;font-weight:900;line-height:1.1}
         .hero-video-copy p{margin-bottom:10px;text-wrap:balance}
         .hero-video-copy .btn{display:inline-block;padding:12px 24px;border:1px solid #1a73e8;border-radius:4px;background:#1a73e8;color:#fff;font-weight:600;line-height:1.42857143;text-decoration:none;text-transform:uppercase;letter-spacing:.5px}
         .hero-video-play{position:absolute;right:20px;bottom:20px;z-index:4;width:42px;height:42px;padding:0;border:1px solid #ffffffcc;border-radius:50%;background:#123e46e8;color:#fff;box-shadow:0 4px 12px #00000040;cursor:pointer}
@@ -81,6 +81,7 @@
         #home-intro .section-title .sub-heading,
         #home-intro .section_1 .media-heading,
         #home-intro .section_1 .media-body p{text-transform:none!important}
+        #home-intro .section-title .sub-heading{font-size:18px;line-height:1.5}
         /* The shared legacy stylesheet is deferred on the homepage. Reserve the
            mobile hero's final geometry before it arrives so the hidden desktop
            carousel never creates a large first-paint layout shift. */
@@ -93,7 +94,7 @@
             #home.hero-video-home .hero-video-copy .row{margin-right:-10px;margin-left:-10px}
             #home.hero-video-home .hero-video-copy .row>[class*=col-]{width:100%;margin-left:0;padding-top:10px;padding-bottom:10px;text-align:center!important}
             #home.hero-video-home .hero-video-copy .bg-white-transparent{text-align:center!important}
-            #home.hero-video-home .hero-video-copy h1{font-size:2rem!important}
+            #home.hero-video-home .hero-video-copy h1{font-size:28px!important}
             #home.hero-video-home .hero-video-play{right:auto;bottom:20px;left:20px;max-width:none;transform:none;white-space:normal}
             #home { position:relative; min-height:75svh; height:75svh; overflow:hidden; }
             #home .fullwidth-carousel { display:none !important; }
@@ -134,7 +135,7 @@
             #home.hero-video-home .hero-video-copy .container.position-ab{position:static!important;top:auto!important;width:100%!important;padding:64px 30px 42px!important}
             #home.hero-video-home .hero-video-copy .row>[class*=col-]{width:100%!important;margin-left:0!important;text-align:center!important}
             #home.hero-video-home .hero-video-copy .bg-white-transparent{max-width:680px;margin:0 auto;padding:0!important;text-align:center!important}
-            #home.hero-video-home .hero-video-copy h1{margin-bottom:16px;font-size:clamp(38px,6vw,48px)!important;line-height:1.08!important}
+            #home.hero-video-home .hero-video-copy h1{margin-bottom:16px;font-size:clamp(32px,5vw,42px)!important;line-height:1.08!important}
             #home.hero-video-home .hero-video-copy p{max-width:620px;margin-right:auto;margin-left:auto;font-size:17px!important;line-height:1.55}
         }
         @media (min-width: 768px) and (max-width: 991px) {.row>[class*=col-md-]{width:100%}}
@@ -592,7 +593,7 @@
 
                     <div class="text-center">
                         <a href="{{ url('trainers') }}" class="btn btn-success mt-15">
-                            View Our More Instructors <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                            All Yoga Instructor <i class="fa fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>

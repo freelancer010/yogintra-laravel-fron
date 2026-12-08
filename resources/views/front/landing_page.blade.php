@@ -2324,7 +2324,7 @@
 
                     <div class="text-center">
                         <a href="{{ url('trainers') }}" class="btn btn-success mt-15">
-                            View Our More Instructors <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                            All Yoga Instructor <i class="fa fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
