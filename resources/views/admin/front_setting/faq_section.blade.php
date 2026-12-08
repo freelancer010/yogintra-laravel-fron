@@ -20,7 +20,7 @@
         <div id="faq-items">
             @foreach($items as $index => $item)
                 <div class="card faq-editor-item"><div class="card-header d-flex justify-content-between"><h3 class="card-title">Question</h3><button type="button" class="btn btn-outline-danger btn-sm remove-faq">Remove</button></div><div class="card-body">
-                    <div class="form-group"><label>Question <input class="form-control" name="items[{{ $index }}][question]" value="{{ $item['question'] ?? '' }}" maxlength="500" required></label></div>
+                    <div class="form-group"><label for="question-{{ $index }}">Question</label><input class="form-control" id="question-{{ $index }}" name="items[{{ $index }}][question]" value="{{ $item['question'] ?? '' }}" maxlength="500" required></div>
                     <div class="form-group"><label for="answer-{{ $index }}">Answer</label><textarea class="form-control" id="answer-{{ $index }}" name="items[{{ $index }}][answer]" rows="5" maxlength="5000" required>{{ $item['answer'] ?? '' }}</textarea></div>
                 </div></div>
             @endforeach
@@ -29,7 +29,7 @@
         <button class="btn btn-info mb-4" type="submit">Save section</button>
     </form>
 </div></section>
-<template id="faq-template"><div class="card faq-editor-item"><div class="card-header d-flex justify-content-between"><h3 class="card-title">Question</h3><button type="button" class="btn btn-outline-danger btn-sm remove-faq">Remove</button></div><div class="card-body"><div class="form-group"><label>Question <input class="form-control" name="items[__INDEX__][question]" maxlength="500" required></label></div><div class="form-group"><label for="answer-__INDEX__">Answer</label><textarea class="form-control" id="answer-__INDEX__" name="items[__INDEX__][answer]" rows="5" maxlength="5000" required></textarea></div></div></div></template>
+<template id="faq-template"><div class="card faq-editor-item"><div class="card-header d-flex justify-content-between"><h3 class="card-title">Question</h3><button type="button" class="btn btn-outline-danger btn-sm remove-faq">Remove</button></div><div class="card-body"><div class="form-group"><label for="question-__INDEX__">Question</label><input class="form-control" id="question-__INDEX__" name="items[__INDEX__][question]" maxlength="500" required></div><div class="form-group"><label for="answer-__INDEX__">Answer</label><textarea class="form-control" id="answer-__INDEX__" name="items[__INDEX__][answer]" rows="5" maxlength="5000" required></textarea></div></div></div></template>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const items = document.getElementById('faq-items');
