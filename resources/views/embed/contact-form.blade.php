@@ -1,6 +1,6 @@
 @extends('layouts.layout')
 
-@section('meta_title', 'Enquiry - YogIntra')
+@section('meta_title', 'Enquire Now | Private Home Yoga Classes in India - YogIntra')
 @section('meta_description', 'Transform your mind and body with YogIntra, the leading Yoga Institute in India. Contact us for online classes and personalized home visits.')
 @section('meta_keywords', 'Contact Form, Enquiry, Online Yoga Classes India, Yoga Class in India, Best Yoga Institute In India, Best Yoga Center in India, Personal Yoga Trainer at Home, Best Yoga Classes in Mumbai, Yoga Teacher Training Courses.')
 @section('meta_author', 'YogIntra')
@@ -354,7 +354,11 @@
             font-size: 14px;
         }
     }
-    .enquiry-section{padding:55px 0 65px;background:linear-gradient(135deg,#eff7f6,#f9fbfb)}
+    .enquiry-hero{position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(9,53,61,.9),rgba(8,75,77,.64)),url('{{ asset('assets/front/images/bg/bg6.jpg') }}') center 40%/cover no-repeat;color:#fff;text-align:center}
+    .enquiry-hero .container{position:relative;padding-top:82px;padding-bottom:82px}
+    .enquiry-hero h1{margin:0 0 14px;color:#fff;font-size:clamp(42px,5vw,62px);font-weight:700;line-height:1.1;text-transform:none}
+    .enquiry-hero p{max-width:640px;margin:0 auto;color:#fff;font-size:18px;line-height:1.6}
+    .enquiry-section{position:relative;padding:55px 0 65px;background:radial-gradient(circle at 10% 15%,rgba(17,129,127,.12),transparent 35%),radial-gradient(circle at 90% 80%,rgba(222,167,94,.12),transparent 34%),linear-gradient(135deg,#edf7f5,#f9fbf9)}
     .enquiry-heading{max-width:650px;margin:0 auto 30px;text-align:center}
     .enquiry-heading span{color:#0b7478;font-size:12px;font-weight:800;letter-spacing:.16em}
     .enquiry-heading h2{margin:12px 0;color:#143f48;font-size:36px;font-weight:700;line-height:1.25;text-transform:none}
@@ -368,23 +372,14 @@
     .enquiry-section .embedded-form .btn-primary{background:#0b777b!important;border-color:#0b777b!important;color:#fff}
     .enquiry-section .embedded-form .btn-primary:hover,.enquiry-section .embedded-form .btn-primary:focus{background:#075c60!important;border-color:#075c60!important}
     .enquiry-section .embedded-form .btn-light{background:#e8efee!important;border:1px solid #cadbd8!important;color:#244c53!important}
-    @media(max-width:767px){.enquiry-section{padding:40px 0 45px}.enquiry-heading{padding:0 12px;margin-bottom:24px}.enquiry-heading h2{font-size:29px}.enquiry-heading p{font-size:15px}.enquiry-section .embedded-form{width:100%;margin:0;padding:28px 20px;border-radius:17px}.enquiry-section .embedded-form .form-control{font-size:16px}}
+    @media(max-width:767px){.enquiry-hero .container{padding:62px 20px}.enquiry-hero h1{font-size:42px!important}.enquiry-hero p{font-size:16px}.enquiry-section{padding:40px 0 45px}.enquiry-heading{padding:0 12px;margin-bottom:24px}.enquiry-heading h2{font-size:29px}.enquiry-heading p{font-size:15px}.enquiry-section .embedded-form{width:100%;margin:0;padding:28px 20px;border-radius:17px}.enquiry-section .embedded-form .form-control{font-size:16px}}
 </style>
 
 <!-- Section: inner-header -->
-<section class="inner-header divider parallax layer-overlay overlay-dark-7" style="background-image: url('{{ asset('assets/front/images/bg/bg6.jpg') }}'); background-position: 50% 45px; height: 300px;">
-  <div class="container pt-60 pb-60">
-    <div class="section-content">
-      <div class="row">
-        <div class="col-md-12 text-center">
-          <h1 class="title text-white">Enquire Yogintra</h1>
-          <ol class="breadcrumb text-center mt-10">
-            <li class="text-white"><a class="text-white" href="{{ url('/') }}">Home</a></li>
-            <li class="active text-gray">Contact</li>
-          </ol>
-        </div>
-      </div>
-    </div>
+<section class="enquiry-hero" aria-labelledby="enquiry-page-title">
+  <div class="container">
+    <h1 id="enquiry-page-title">Enquire Now</h1>
+    <p>Discover private home yoga classes and personal guidance tailored to you.</p>
   </div>
 </section>
 
