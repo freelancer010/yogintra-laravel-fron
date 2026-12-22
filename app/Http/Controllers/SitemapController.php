@@ -43,10 +43,23 @@ class SitemapController extends Controller
             }
 
             // Blog URLs (from `blog_slug`)
-            $blogs = DB::table('blog')->where('status', 1)->select('blog_slug', 'created_at')->get();
+            $blogs = DB::table('blog')->where('status', 1)->select('blog_slug')->get();
             $debugMessages[] = 'Found ' . count($blogs) . ' blogs for sitemap';
             foreach ($blogs as $blog) {
-                $urls[] = $this->formatUrl(url('/blog/' . $blog->blog_slug), '0.64', $blog->created_at);
+                $urls[] = $this->formatUrl(url('/blog/' . $blog->blog_slug), '0.64');
+            }
+
+            // Blog category archives are public pages as well. Keep them in the
+            // primary sitemap so search engines can discover them directly.
+            $blogCategories = DB::table('blog_category')
+                ->whereNotNull('category_slug')
+                ->where('category_slug', '<>', '')
+                ->select('category_slug')
+                ->distinct()
+                ->get();
+            $debugMessages[] = 'Found ' . count($blogCategories) . ' blog categories for sitemap';
+            foreach ($blogCategories as $category) {
+                $urls[] = $this->formatUrl(url('/blog-category/' . $category->category_slug), '0.64');
             }
 
             // Public service category pages use concise root-level URLs, such
@@ -197,7 +210,8 @@ class SitemapController extends Controller
     {
         return [
             'loc' => $loc,
-            'lastmod' => $lastmod ? Carbon::parse($lastmod)->toAtomString() : Carbon::now()->toAtomString(),
+            // Omit lastmod when no reliable content-modification time exists.
+            'lastmod' => $lastmod ? Carbon::parse($lastmod)->toAtomString() : null,
             'priority' => $priority,
         ];
     }
