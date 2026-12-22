@@ -104,8 +104,15 @@
                   </div>
                   <div class="row">
                   <div class="col-md-12 form-group">
+                    <label for="hero_video_title">Video title</label>
+                    <input type="text" class="form-control @error('hero_video_title') is-invalid @enderror" id="hero_video_title" name="hero_video_title" maxlength="255" value="{{ old('hero_video_title', $heroSetting->hero_video_title) }}">
+                    <small class="form-text text-muted">Used as the video title and in video structured data. Leave blank to use the slider heading.</small>
+                    @error('hero_video_title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                  </div>
+                  <div class="col-md-12 form-group">
                     <label for="hero_video_heading">Slider Heading <span class="text-danger">*</span></label>
                     <input type="text" class="form-control @error('hero_video_heading') is-invalid @enderror" id="hero_video_heading" name="hero_video_heading" maxlength="255" value="{{ old('hero_video_heading', $heroSetting->hero_video_heading) }}">
+                    <small class="form-text text-muted">Shown on the homepage as the main heading (H1).</small>
                     @error('hero_video_heading')<div class="invalid-feedback">{{ $message }}</div>@enderror
                   </div>
                   <div class="col-md-12 form-group">

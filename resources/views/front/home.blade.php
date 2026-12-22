@@ -16,7 +16,7 @@
         : ($isUsableHeroAsset($sliderHeroPoster) ? $sliderHeroPoster : 'assets/Mobile-Banner-new.webp');
     $heroVideoHeading = $app_setting->hero_video_heading ?: ($app_setting->hero_video_title ?: ($all_slider->first()?->slider_heading ?: 'Wellness classes with YogIntra'));
     $heroVideoSubHeading = $app_setting->hero_video_sub_heading ?: ($app_setting->hero_video_description ?: ($all_slider->first()?->slider_sub_heading ?: 'Discover guided movement and wellbeing support with YogIntra.'));
-    $heroVideoTitle = $heroVideoHeading;
+    $heroVideoTitle = filled($app_setting->hero_video_title ?? null) ? $app_setting->hero_video_title : $heroVideoHeading;
     $heroVideoDescription = $heroVideoSubHeading;
     // Keep the poster image alt text concise for screen readers and SEO tools.
     // The complete description remains on the video element's aria-label.
