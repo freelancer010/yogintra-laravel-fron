@@ -119,7 +119,7 @@
             <h2>Education & Qualification</h2>
           </div>
           <div class="card-body">
-            <p class="education-text">{{ strtolower($trainer['Education']) }}</p>
+            <p class="education-text">{{ $trainer['Education'] ?? '' }}</p>
             <div class="qualification-badges">
               <span class="badge certification-badge">
                 <i class="fa fa-certificate"></i> Certified Instructor
@@ -358,6 +358,8 @@
     color: #2c3e50;
     margin-bottom: 20px;
     font-weight: 500;
+    text-transform: none;
+    white-space: pre-line;
   }
 
   .qualification-badges {

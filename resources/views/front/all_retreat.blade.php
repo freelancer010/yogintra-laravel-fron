@@ -20,8 +20,9 @@
     </div>
   </div>
 </section>
-<section class="bg-white" aria-label="Yoga retreats introduction">
+<section class="bg-white" aria-labelledby="retreat-intro-title">
   <div class="container" style="padding-top:28px!important;padding-bottom:28px!important;">
+    <h2 id="retreat-intro-title" class="text-center mt-0">Rest, Reflect and Reconnect</h2>
     <p class="font-18 text-center mb-0" style="max-width:850px;margin:0 auto;color:#333;">
       Step away from routine and reconnect through guided yoga, meditation and mindful wellness experiences. Explore upcoming YogIntra retreats created to support rest, reflection and renewed energy.
     </p>

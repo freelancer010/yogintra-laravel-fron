@@ -20,8 +20,9 @@
     </div>
   </div>
 </section>
-<section class="bg-white" aria-label="Yoga workshops introduction">
+<section class="bg-white" aria-labelledby="workshop-intro-title">
   <div class="container" style="padding-top:28px!important;padding-bottom:28px!important;">
+    <h2 id="workshop-intro-title" class="text-center mt-0">Deepen Your Yoga Practice</h2>
     <p class="font-18 text-center mb-0" style="max-width:850px;margin:0 auto;color:#333;">
       Deepen your practice through focused sessions led by experienced YogIntra instructors. Explore upcoming workshops covering yoga fundamentals, movement, breathwork and practical wellness skills for different experience levels.
     </p>
