@@ -359,11 +359,26 @@
     .enquiry-hero h1{margin:0 0 14px;color:#fff;font-size:clamp(42px,5vw,62px);font-weight:700;line-height:1.1;text-transform:none}
     .enquiry-hero p{max-width:640px;margin:0 auto;color:#fff;font-size:18px;line-height:1.6}
     .enquiry-section{position:relative;padding:55px 0 65px;background:radial-gradient(circle at 10% 15%,rgba(17,129,127,.12),transparent 35%),radial-gradient(circle at 90% 80%,rgba(222,167,94,.12),transparent 34%),linear-gradient(135deg,#edf7f5,#f9fbf9)}
-    .enquiry-heading{max-width:650px;margin:0 auto 30px;text-align:center}
+    .enquiry-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:36px;align-items:start;max-width:1100px;margin:0 auto}
+    .enquiry-form-column,.enquiry-info{min-width:0}
+    .enquiry-heading{max-width:650px;margin:0 0 26px;text-align:left}
     .enquiry-heading span{color:#0b7478;font-size:12px;font-weight:800;letter-spacing:.16em}
     .enquiry-heading h2{margin:12px 0;color:#143f48;font-size:36px;font-weight:700;line-height:1.25;text-transform:none}
     .enquiry-heading p{margin:0;color:#557078;font-size:17px;line-height:1.7}
-    .enquiry-section .embedded-form{max-width:650px;padding:40px 44px;border:1px solid #d8e8e5;border-radius:20px;box-shadow:0 18px 48px rgba(17,64,70,.09)}
+    .enquiry-section .embedded-form{max-width:none;margin:0;padding:40px 44px;border:1px solid #d8e8e5;border-radius:20px;box-shadow:0 18px 48px rgba(17,64,70,.09)}
+    .enquiry-info{position:relative;overflow:hidden;margin-top:4px;padding:42px;border-radius:22px;background:linear-gradient(145deg,#0c666b,#123d46);color:#fff;box-shadow:0 18px 48px rgba(17,64,70,.14)}
+    .enquiry-info::after{position:absolute;right:-95px;top:-100px;width:230px;height:230px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);content:'';pointer-events:none}
+    .enquiry-info>*{position:relative;z-index:1}
+    .enquiry-info-kicker{display:inline-block;margin-bottom:12px;color:#a8e1d8;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .enquiry-info h2{margin:0 0 16px;color:#fff;font-size:30px;font-weight:700;line-height:1.25;text-transform:none}
+    .enquiry-info-intro{margin:0;color:#e2f1ef;font-size:16px;line-height:1.7}
+    .enquiry-info-list{display:grid;gap:20px;margin:30px 0;padding:0;list-style:none}
+    .enquiry-info-list li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start}
+    .enquiry-info-icon{display:flex;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.1);color:#b5e6de;font-size:16px}
+    .enquiry-info-list strong{display:block;margin-bottom:3px;color:#fff;font-size:15px}
+    .enquiry-info-list p{margin:0;color:#d4eae7;font-size:13px;line-height:1.6}
+    .enquiry-info-note{margin:0;padding:17px 18px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.08);color:#e2f1ef;font-size:13px;line-height:1.6}
+    @media(max-width:991px){.enquiry-layout{grid-template-columns:1fr;max-width:680px;gap:26px}.enquiry-info{margin-top:0}}
     .enquiry-section .embedded-form label{color:#294f56;font-size:13px;font-weight:800}
     .enquiry-section .embedded-form .form-control{height:50px;padding:10px 15px;border:1px solid #cbdedb;border-radius:9px;background:#fbfdfd;color:#173f47;font-size:15px}
     .enquiry-section .embedded-form textarea.form-control{height:auto;min-height:125px}
@@ -372,7 +387,7 @@
     .enquiry-section .embedded-form .btn-primary{background:#0b777b!important;border-color:#0b777b!important;color:#fff}
     .enquiry-section .embedded-form .btn-primary:hover,.enquiry-section .embedded-form .btn-primary:focus{background:#075c60!important;border-color:#075c60!important}
     .enquiry-section .embedded-form .btn-light{background:#e8efee!important;border:1px solid #cadbd8!important;color:#244c53!important}
-    @media(max-width:767px){.enquiry-hero .container{padding:62px 20px}.enquiry-hero h1{font-size:42px!important}.enquiry-hero p{font-size:16px}.enquiry-section{padding:40px 0 45px}.enquiry-heading{padding:0 12px;margin-bottom:24px}.enquiry-heading h2{font-size:29px}.enquiry-heading p{font-size:15px}.enquiry-section .embedded-form{width:100%;margin:0;padding:28px 20px;border-radius:17px}.enquiry-section .embedded-form .form-control{font-size:16px}}
+    @media(max-width:767px){.enquiry-hero .container{padding:62px 20px}.enquiry-hero h1{font-size:42px!important}.enquiry-hero p{font-size:16px}.enquiry-section{padding:40px 0 45px}.enquiry-heading{margin-bottom:24px}.enquiry-heading h2{font-size:29px}.enquiry-heading p{font-size:15px}.enquiry-section .embedded-form{width:100%;margin:0;padding:28px 20px;border-radius:17px}.enquiry-section .embedded-form .form-control{font-size:16px}.enquiry-info{padding:30px 24px;border-radius:17px}.enquiry-info h2{font-size:26px}.enquiry-info-list{margin:24px 0}}
 </style>
 
 <!-- Section: inner-header -->
@@ -386,17 +401,26 @@
 <!-- Section: Contact Form -->
 <section class="enquiry-section">
   <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8 col-md-10 col-sm-12">
-        <div class="">
+    <div class="enquiry-layout">
+      <div class="enquiry-form-column">
             <div class="enquiry-heading"><span>WE ARE HERE TO HELP</span><h2>Find the right yoga for you</h2><p>Tell us a little about your needs and our team will help you explore the right classes and services.</p></div>
             @php
                 // Ensure source is set properly for embedded form
                 $formSource = $source ?? request('source', 'Embedded Form');
             @endphp
             <x-multi-step-form :source="$formSource" />
-        </div>
       </div>
+      <aside class="enquiry-info" aria-labelledby="enquiry-info-title">
+        <span class="enquiry-info-kicker">Your practice, your pace</span>
+        <h2 id="enquiry-info-title">A little guidance goes a long way</h2>
+        <p class="enquiry-info-intro">Whether you are starting fresh or looking to build on your practice, we are here to help you find an option that feels right.</p>
+        <ul class="enquiry-info-list">
+          <li><span class="enquiry-info-icon" aria-hidden="true"><i class="fa fa-home"></i></span><div><strong>Choose your setting</strong><p>Explore personal sessions at home or live online classes.</p></div></li>
+          <li><span class="enquiry-info-icon" aria-hidden="true"><i class="fa fa-heart-o"></i></span><div><strong>Share your goals</strong><p>Tell us about your experience, preferences and what you hope to work on.</p></div></li>
+          <li><span class="enquiry-info-icon" aria-hidden="true"><i class="fa fa-comments-o"></i></span><div><strong>Find your next step</strong><p>Our team will help you explore suitable services and answer your questions.</p></div></li>
+        </ul>
+        <p class="enquiry-info-note">Not sure where to begin? That is perfectly fine. Share what you are looking for and we will help you take it from there.</p>
+      </aside>
     </div>
   </div>
 </section>
