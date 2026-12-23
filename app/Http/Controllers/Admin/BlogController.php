@@ -190,7 +190,6 @@ class BlogController extends Controller
         }
 
         $blog->blog_title = $request->blog_title;
-        $blog->blog_slug = \Str::slug($request->blog_title);
         $blog->blog_author = $request->blog_author;
         $blog->blog_short_description = $request->blog_short_description;
         $blog->blog_meta_keywords = $request->blog_meta_keywords;

@@ -355,7 +355,8 @@
         }
     }
     .enquiry-hero{position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(9,53,61,.9),rgba(8,75,77,.64)),url('{{ asset('assets/front/images/bg/bg6.jpg') }}') center 40%/cover no-repeat;color:#fff;text-align:center}
-    .enquiry-hero .container{position:relative;padding-top:82px;padding-bottom:82px}
+    /* The site's floating navigation overlays the first section. */
+    .enquiry-hero .container{position:relative;padding-top:160px;padding-bottom:70px}
     .enquiry-hero h1{margin:0 0 14px;color:#fff;font-size:clamp(42px,5vw,62px);font-weight:700;line-height:1.1;text-transform:none}
     .enquiry-hero p{max-width:640px;margin:0 auto;color:#fff;font-size:18px;line-height:1.6}
     .enquiry-section{position:relative;padding:55px 0 65px;background:radial-gradient(circle at 10% 15%,rgba(17,129,127,.12),transparent 35%),radial-gradient(circle at 90% 80%,rgba(222,167,94,.12),transparent 34%),linear-gradient(135deg,#edf7f5,#f9fbf9)}
@@ -387,7 +388,7 @@
     .enquiry-section .embedded-form .btn-primary{background:#0b777b!important;border-color:#0b777b!important;color:#fff}
     .enquiry-section .embedded-form .btn-primary:hover,.enquiry-section .embedded-form .btn-primary:focus{background:#075c60!important;border-color:#075c60!important}
     .enquiry-section .embedded-form .btn-light{background:#e8efee!important;border:1px solid #cadbd8!important;color:#244c53!important}
-    @media(max-width:767px){.enquiry-hero .container{padding:62px 20px}.enquiry-hero h1{font-size:42px!important}.enquiry-hero p{font-size:16px}.enquiry-section{padding:40px 0 45px}.enquiry-heading{margin-bottom:24px}.enquiry-heading h2{font-size:29px}.enquiry-heading p{font-size:15px}.enquiry-section .embedded-form{width:100%;margin:0;padding:28px 20px;border-radius:17px}.enquiry-section .embedded-form .form-control{font-size:16px}.enquiry-info{padding:30px 24px;border-radius:17px}.enquiry-info h2{font-size:26px}.enquiry-info-list{margin:24px 0}}
+    @media(max-width:767px){.enquiry-hero .container{padding:132px 20px 62px}.enquiry-hero h1{font-size:42px!important}.enquiry-hero p{font-size:16px}.enquiry-section{padding:40px 0 45px}.enquiry-heading{margin-bottom:24px}.enquiry-heading h2{font-size:29px}.enquiry-heading p{font-size:15px}.enquiry-section .embedded-form{width:100%;margin:0;padding:28px 20px;border-radius:17px}.enquiry-section .embedded-form .form-control{font-size:16px}.enquiry-info{padding:30px 24px;border-radius:17px}.enquiry-info h2{font-size:26px}.enquiry-info-list{margin:24px 0}}
 </style>
 
 <!-- Section: inner-header -->

@@ -75,6 +75,12 @@
                     </div>
 
                     <div class="form-group col-md-6">
+                      <label for="blog_slug">Blog URL slug</label>
+                      <input id="blog_slug" type="text" class="form-control" value="{{ $blog->blog_slug }}" readonly aria-describedby="blog_slug_help">
+                      <small id="blog_slug_help" class="form-text text-muted">This URL stays the same when you edit the title.</small>
+                    </div>
+
+                    <div class="form-group col-md-6">
                       <label for="blog_author">Author Name</label>
                       <input id="blog_author" type="text" name="blog_author" class="form-control" value="{{ old('blog_author', $blog->blog_author) }}">
                     </div>
